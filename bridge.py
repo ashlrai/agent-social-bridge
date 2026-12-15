@@ -236,6 +236,7 @@ def main():
     evidence_input.add_argument("--evidence", default="")
     evidence_input.add_argument("--evidence-file")
     capture.add_argument("--request-id")
+    sub.add_parser("import").add_argument("file")
     sub.add_parser("list").add_argument("--limit", type=int, default=100)
     for name in ("show", "markdown", "delete"):
         sub.add_parser(name).add_argument("id")
@@ -252,6 +253,8 @@ def main():
                 note = file_text(args.note_file, 8192) if args.note_file else args.note
                 evidence = file_text(args.evidence_file, 24576) if args.evidence_file else args.evidence
                 result, _ = add(args.workspace, dict(url=args.url, note=note, evidence=evidence, request_id=args.request_id))
+            case "import":
+                result, _ = add(args.workspace, json.loads(file_text(args.file, MAX_BODY)))
             case "list":
                 result = list_items(args.workspace, args.limit)
             case "show":

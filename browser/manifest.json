@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Agent Social Bridge Capture",
+  "version": "0.1.0",
+  "description": "Preview and export text you explicitly selected in the active tab.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {"default_popup": "capture.html"}
+}
