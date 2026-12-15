@@ -53,6 +53,17 @@ class PilotTest(unittest.TestCase):
         second = json.loads(self.cli('add', '--url', 'https://example.com/demo', '--note', 'intentional second share'))
         self.assertNotEqual(first['id'], second['id'])
 
+    def test_import_previewed_browser_file(self):
+        file = Path(self.temp.name) / 'capture.json'
+        file.write_text(json.dumps({'url': 'https://example.com/demo', 'note': 'Pilot?',
+                                    'evidence': 'Selected by the user.', 'request_id': 'extension-demo'}))
+        first = json.loads(self.cli('import', file))
+        retry = json.loads(self.cli('import', file))
+        self.assertEqual(first['id'], retry['id'])
+        self.assertEqual(first['evidence'][0]['text'], 'Selected by the user.')
+        file.write_text('x' * (160 * 1024 + 1))
+        self.cli('import', file, expected=1)
+
     def test_http_then_independent_mcp_client(self):
         token = secrets.token_hex(32)
         with subprocess.Popen([sys.executable, ROOT / 'bridge.py', '--workspace', self.path, 'serve', '--port', '0'],

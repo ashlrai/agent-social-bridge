@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture for an agent</title>
+<link rel="stylesheet" href="capture.css">
+</head>
+<body>
+<h1>Capture for an agent</h1>
+<p>Review the link and selected text. Nothing is sent to an account.</p>
+<form>
+<label for="url">Source URL</label>
+<input type="url" id="url" required placeholder="https://…">
+<label for="note">What should the agent look at?</label>
+<textarea id="note" rows="2" placeholder="Optional"></textarea>
+<label for="evidence">Selected text</label>
+<textarea id="evidence" rows="5" placeholder="Select text in the tab, or paste it here."></textarea>
+<button type="submit">Save capture file</button>
+</form>
+<p id="status" role="status"></p>
+<script type="module" src="capture.mjs"></script>
+</body>
+</html>

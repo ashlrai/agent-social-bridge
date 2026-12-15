@@ -54,6 +54,16 @@ release or remote fleet route. Pass the opaque capture ID in the request and
 ask the agent to cite the evidence. Do not transmit the store, capture token,
 or full private receipt to the fleet bus.
 
+## Capture selected text in Chrome
+
+Load the `browser/` directory as an unpacked extension on a test profile.
+Select text in a tab, click the extension, review what it captured, and save
+the capture file. Import it with `python3 bridge.py --workspace /path/to/inbox
+import /path/to/agent-social-capture.json`. The export is an ordinary local
+file; delete it when you no longer need it. The extension requests no
+persistent host access, collects no cookies, and sends no network requests.
+It does not download video or automatically scrape comments.
+
 ## Phone and rollout
 
 - [iOS Shortcut setup](docs/PHONE.md) for a private, authenticated pilot.

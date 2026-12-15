@@ -14,3 +14,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
+      - run: node --check browser/capture.mjs && node --test browser/payload.test.mjs
