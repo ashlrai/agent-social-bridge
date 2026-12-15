@@ -4,6 +4,7 @@ const url = document.querySelector('#url');
 const note = document.querySelector('#note');
 const evidence = document.querySelector('#evidence');
 const status = document.querySelector('#status');
+const confirmation = document.querySelector('#confirm-truncation');
 
 try {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -17,7 +18,11 @@ try {
     if (evidence.value === '' && typeof capture?.result?.text === 'string') {
       const preview = selectionPreview(capture.result);
       evidence.value = preview.text;
-      if (preview.overflow) document.querySelector('#selection-warning').hidden = false;
+      if (preview.overflow) {
+        confirmation.disabled = false;
+        confirmation.required = true;
+        document.querySelector('#selection-warning').hidden = false;
+      }
     }
   }
 } catch {
@@ -29,6 +34,9 @@ let previousId;
 document.querySelector('form').addEventListener('submit', (event) => {
   event.preventDefault();
   try {
+    if (confirmation.required && !confirmation.checked) {
+      throw new Error('Confirm that you want to save only the text shown.');
+    }
     const input = captureFields({ url: url.value, note: note.value, evidence: evidence.value });
     const serialized = JSON.stringify(input);
     if (previousInput !== serialized) {

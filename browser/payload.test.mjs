@@ -77,3 +77,35 @@ test('a reviewed download imports into a private workspace', () => {
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('the popup requires an explicit choice before downloading a truncated excerpt', async () => {
+  const fields = Object.fromEntries(['#url', '#note', '#evidence', '#status', '#selection-warning', '#confirm-truncation']
+    .map(id => [id, { value: '', hidden: true, disabled: true, required: false, checked: false }]));
+  let submit;
+  let downloads = 0;
+  globalThis.document = {
+    querySelector: id => id === 'form' ? { addEventListener: (_, fn) => { submit = fn; } } : fields[id],
+    createElement: () => ({ click: () => { downloads++; }, remove() {} }),
+    body: { append() {} },
+  };
+  globalThis.chrome = {
+    tabs: { query: async () => [{ id: 1, url: 'https://example.com/story' }] },
+    scripting: { executeScript: async () => [{ result: { text: 'a'.repeat(24576), overflow: true } }] },
+  };
+  try {
+    await import('./capture.mjs');
+    const checkbox = fields['#confirm-truncation'];
+    assert.equal(fields['#selection-warning'].hidden, false);
+    assert.equal(checkbox.required, true);
+    assert.equal(checkbox.disabled, false);
+    submit({ preventDefault() {} });
+    assert.equal(downloads, 0);
+    assert.match(fields['#status'].textContent, /Confirm/);
+    checkbox.checked = true;
+    submit({ preventDefault() {} });
+    assert.equal(downloads, 1);
+  } finally {
+    delete globalThis.document;
+    delete globalThis.chrome;
+  }
+});

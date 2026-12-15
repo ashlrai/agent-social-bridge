@@ -8,3 +8,5 @@ input, textarea, button { box-sizing: border-box; width: 100%; padding: 8px; fon
 input, textarea { border: 1px solid GrayText; }
 textarea { resize: vertical; }
 button { min-height: 44px; margin-top: 7px; background: #1758ca; color: white; border: 0; font-weight: 650; cursor: pointer; }
+
+#confirm-truncation { width: auto; margin: 0 5px 0 0; }
