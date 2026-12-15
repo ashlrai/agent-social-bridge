@@ -15,7 +15,8 @@
 <label for="note">What should the agent look at?</label>
 <textarea id="note" rows="2" placeholder="Optional"></textarea>
 <label for="evidence">Selected text</label>
-<textarea id="evidence" rows="5" placeholder="Select text in the tab, or paste it here."></textarea>
+<textarea id="evidence" aria-describedby="selection-warning" rows="5" placeholder="Select text in the tab, or paste it here."></textarea>
+<p id="selection-warning" hidden>Selection exceeded the size limit. Only the text shown above will be saved.</p>
 <button type="submit">Save capture file</button>
 </form>
 <p id="status" role="status"></p>

@@ -1,4 +1,4 @@
-import { captureFields, sourceForPreview } from './payload.mjs';
+import { captureFields, readPageSelection, selectionPreview, serializeCapture, sourceForPreview } from './payload.mjs';
 
 const url = document.querySelector('#url');
 const note = document.querySelector('#note');
@@ -12,9 +12,13 @@ try {
     if (url.value === '') url.value = source;
     const [capture] = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
-      func: () => String(globalThis.getSelection()?.toString() ?? '').slice(0, 24577),
+      func: readPageSelection,
     });
-    if (evidence.value === '' && typeof capture?.result === 'string') evidence.value = capture.result;
+    if (evidence.value === '' && typeof capture?.result?.text === 'string') {
+      const preview = selectionPreview(capture.result);
+      evidence.value = preview.text;
+      if (preview.overflow) document.querySelector('#selection-warning').hidden = false;
+    }
   }
 } catch {
   status.textContent = 'This tab does not support selection capture. You can paste the link and text.';
@@ -31,7 +35,7 @@ document.querySelector('form').addEventListener('submit', (event) => {
       previousId = crypto.randomUUID();
       previousInput = serialized;
     }
-    const object = URL.createObjectURL(new Blob([JSON.stringify({ ...input, request_id: previousId })],
+    const object = URL.createObjectURL(new Blob([serializeCapture({ ...input, request_id: previousId })],
       { type: 'application/json' }));
     const download = document.createElement('a');
     download.href = object;
