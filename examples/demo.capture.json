@@ -1,0 +1,11 @@
+{
+  "schema": "agent-social-bridge.capture.v1",
+  "id": "7ae2dbaabe614920a90431d315280acb",
+  "url": "https://example.com/fictional-ci-walkthrough",
+  "note": "What is the first thing we should measure before applying this?",
+  "captured_at": "2026-12-15T00:00:00+00:00",
+  "state": "ready",
+  "evidence": [
+    {"kind": "user-supplied-text", "text": "Synthetic example: At 0:42 the slide separates Git fetch time from test execution. The presenter does not show comparative timings."}
+  ]
+}

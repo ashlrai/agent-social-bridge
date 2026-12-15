@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Social Bridge capture v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "url", "note", "captured_at", "state", "evidence"],
+  "properties": {
+    "schema": {"const": "agent-social-bridge.capture.v1"},
+    "id": {"type": "string", "pattern": "^[a-f0-9]{32}$"},
+    "url": {"type": "string", "format": "uri", "pattern": "^https://", "maxLength": 4096},
+    "note": {"type": "string", "maxLength": 8192},
+    "captured_at": {"type": "string", "format": "date-time"},
+    "state": {"enum": ["ready", "needs-evidence"]},
+    "evidence": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "text"],
+        "properties": {
+          "kind": {"const": "user-supplied-text"},
+          "text": {"type": "string", "minLength": 1, "maxLength": 24576}
+        }
+      }
+    }
+  },
+  "if": {"properties": {"state": {"const": "ready"}}},
+  "then": {"properties": {"evidence": {"minItems": 1}}},
+  "else": {"properties": {"evidence": {"maxItems": 0}}}
+}
